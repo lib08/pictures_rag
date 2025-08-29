@@ -1,0 +1,177 @@
+{"database":"pictures_rag","host":"localhost","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-26T14:58:06+08:00"}
+{"error":"dial tcp [::1]:3306: connect: connection refused","level":"error","msg":"Failed to connect to MySQL database","time":"2025-08-26T14:58:06+08:00"}
+{"database":"pictures_rag","host":"localhost","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:10:30+08:00"}
+{"error":"Error 1045 (28000): Access denied for user 'root'@'192.168.65.1' (using password: NO)","level":"error","msg":"Failed to connect to MySQL database","time":"2025-08-27T16:10:30+08:00"}
+{"database":"pictures_rag","host":"localhost","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:13:50+08:00"}
+{"error":"Error 1045 (28000): Access denied for user 'root'@'192.168.65.1' (using password: NO)","level":"error","msg":"Failed to connect to MySQL database","time":"2025-08-27T16:13:50+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:17:10+08:00"}
+{"error":"Error 1045 (28000): Access denied for user 'root'@'192.168.65.1' (using password: NO)","level":"error","msg":"Failed to connect to MySQL database","time":"2025-08-27T16:17:10+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:22:37+08:00"}
+{"error":"Error 1045 (28000): Access denied for user 'root'@'192.168.65.1' (using password: NO)","level":"error","msg":"Failed to connect to MySQL database","time":"2025-08-27T16:22:37+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:23:49+08:00"}
+{"error":"Error 1049 (42000): Unknown database 'pictures_rag'","level":"error","msg":"Failed to connect to MySQL database","time":"2025-08-27T16:23:49+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:25:52+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:25:52+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:25:52+08:00"}
+{"error":"Error 1170 (42000): BLOB/TEXT column 'session_id' used in key specification without a key length","level":"error","model":"*models.ChatSession","msg":"Failed to migrate model","time":"2025-08-27T16:25:52+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:38:57+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:38:57+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:38:57+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T16:38:57+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T16:38:57+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T16:38:57+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T16:38:57+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T16:38:57+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:39:26+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:39:26+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:39:26+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:40:16+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:40:16+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:40:16+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T16:40:16+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T16:40:16+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T16:40:17+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T16:40:17+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T16:40:17+08:00"}
+{"error":"listen tcp :8080: bind: address already in use","level":"error","msg":"Server startup failed","time":"2025-08-27T16:40:17+08:00"}
+{"level":"info","msg":"Created new chat session","session_id":"657ab319-48dc-4afb-844f-3b1563d4a224","time":"2025-08-27T16:40:58+08:00","user_id":"test_user_123"}
+{"client_ip":"127.0.0.1","level":"info","msg":"Received chat request","time":"2025-08-27T16:40:58+08:00","user_agent":"curl/7.87.0"}
+{"error":"Error 3140 (22032): Invalid JSON text: \"The document is empty.\" at position 0 in value for column 'chat_messages.images'.","level":"error","message_type":"text","msg":"Failed to save chat message","role":"user","session_id":"657ab319-48dc-4afb-844f-3b1563d4a224","time":"2025-08-27T16:40:58+08:00"}
+{"error":"failed to save message: Error 3140 (22032): Invalid JSON text: \"The document is empty.\" at position 0 in value for column 'chat_messages.images'.","level":"error","msg":"Failed to save user message","session_id":"657ab319-48dc-4afb-844f-3b1563d4a224","time":"2025-08-27T16:40:58+08:00"}
+{"level":"info","msg":"Processing general chat request","query":"Hello, this is a test message","session_id":"657ab319-48dc-4afb-844f-3b1563d4a224","time":"2025-08-27T16:40:58+08:00"}
+{"error":"API error 401: {\"error\":{\"message\":\"You didn't provide an API key. You need to provide your API key in an Authorization header using Bearer auth (i.e. Authorization: Bearer YOUR_KEY). \",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null},\"request_id\":\"6340fca7-9f8f-9403-b171-6dfe3d0fccb1\"}","level":"error","msg":"Failed to generate AI response","query":"Hello, this is a test message","session_id":"657ab319-48dc-4afb-844f-3b1563d4a224","time":"2025-08-27T16:40:58+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:41:52+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:41:52+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:41:52+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T16:41:52+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T16:41:52+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T16:41:53+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T16:41:53+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T16:41:53+08:00"}
+{"error":"listen tcp :8080: bind: address already in use","level":"error","msg":"Server startup failed","time":"2025-08-27T16:41:53+08:00"}
+{"level":"info","msg":"Created new chat session","session_id":"5b842b59-a368-400c-8bc7-83193f003440","time":"2025-08-27T16:42:03+08:00","user_id":"test_user_fix"}
+{"client_ip":"127.0.0.1","level":"info","msg":"Received chat request","time":"2025-08-27T16:42:12+08:00","user_agent":"curl/7.87.0"}
+{"error":"Error 3140 (22032): Invalid JSON text: \"The document is empty.\" at position 0 in value for column 'chat_messages.images'.","level":"error","message_type":"text","msg":"Failed to save chat message","role":"user","session_id":"5b842b59-a368-400c-8bc7-83193f003440","time":"2025-08-27T16:42:12+08:00"}
+{"error":"failed to save message: Error 3140 (22032): Invalid JSON text: \"The document is empty.\" at position 0 in value for column 'chat_messages.images'.","level":"error","msg":"Failed to save user message","session_id":"5b842b59-a368-400c-8bc7-83193f003440","time":"2025-08-27T16:42:12+08:00"}
+{"level":"info","msg":"Processing general chat request","query":"Hello, test message","session_id":"5b842b59-a368-400c-8bc7-83193f003440","time":"2025-08-27T16:42:12+08:00"}
+{"error":"API error 401: {\"error\":{\"message\":\"You didn't provide an API key. You need to provide your API key in an Authorization header using Bearer auth (i.e. Authorization: Bearer YOUR_KEY). \",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null},\"request_id\":\"5c670af7-97bb-9e6c-9764-b3e14d5119b9\"}","level":"error","msg":"Failed to generate AI response","query":"Hello, test message","session_id":"5b842b59-a368-400c-8bc7-83193f003440","time":"2025-08-27T16:42:12+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:44:04+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:44:04+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:44:04+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T16:44:04+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T16:44:04+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T16:44:05+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T16:44:05+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T16:44:05+08:00"}
+{"error":"listen tcp :8080: bind: address already in use","level":"error","msg":"Server startup failed","time":"2025-08-27T16:44:05+08:00"}
+{"client_ip":"127.0.0.1","level":"info","msg":"Received chat request","time":"2025-08-27T16:44:21+08:00","user_agent":"curl/7.87.0"}
+{"error":"Error 3140 (22032): Invalid JSON text: \"The document is empty.\" at position 0 in value for column 'chat_messages.images'.","level":"error","message_type":"text","msg":"Failed to save chat message","role":"user","session_id":"5b842b59-a368-400c-8bc7-83193f003440","time":"2025-08-27T16:44:21+08:00"}
+{"error":"failed to save message: Error 3140 (22032): Invalid JSON text: \"The document is empty.\" at position 0 in value for column 'chat_messages.images'.","level":"error","msg":"Failed to save user message","session_id":"5b842b59-a368-400c-8bc7-83193f003440","time":"2025-08-27T16:44:21+08:00"}
+{"level":"info","msg":"Processing general chat request","query":"Hello again with fixed JSON!","session_id":"5b842b59-a368-400c-8bc7-83193f003440","time":"2025-08-27T16:44:21+08:00"}
+{"error":"API error 401: {\"error\":{\"message\":\"You didn't provide an API key. You need to provide your API key in an Authorization header using Bearer auth (i.e. Authorization: Bearer YOUR_KEY). \",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null},\"request_id\":\"0037e06a-4500-9997-9df5-e977e6e9a2cc\"}","level":"error","msg":"Failed to generate AI response","query":"Hello again with fixed JSON!","session_id":"5b842b59-a368-400c-8bc7-83193f003440","time":"2025-08-27T16:44:21+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:46:57+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:46:57+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:46:57+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T16:46:57+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T16:46:57+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T16:46:58+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T16:46:58+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T16:46:58+08:00"}
+{"error":"listen tcp :8080: bind: address already in use","level":"error","msg":"Server startup failed","time":"2025-08-27T16:46:58+08:00"}
+{"level":"info","msg":"Created new chat session","session_id":"b637ec43-a00f-44ae-9884-58a9f87798ec","time":"2025-08-27T16:47:10+08:00","user_id":"final_test"}
+{"client_ip":"127.0.0.1","level":"info","msg":"Received chat request","time":"2025-08-27T16:47:23+08:00","user_agent":"curl/7.87.0"}
+{"error":"Error 3140 (22032): Invalid JSON text: \"The document is empty.\" at position 0 in value for column 'chat_messages.images'.","level":"error","message_type":"text","msg":"Failed to save chat message","role":"user","session_id":"b637ec43-a00f-44ae-9884-58a9f87798ec","time":"2025-08-27T16:47:23+08:00"}
+{"error":"failed to save message: Error 3140 (22032): Invalid JSON text: \"The document is empty.\" at position 0 in value for column 'chat_messages.images'.","level":"error","msg":"Failed to save user message","session_id":"b637ec43-a00f-44ae-9884-58a9f87798ec","time":"2025-08-27T16:47:23+08:00"}
+{"level":"info","msg":"Processing general chat request","query":"Hello! This is a test message.","session_id":"b637ec43-a00f-44ae-9884-58a9f87798ec","time":"2025-08-27T16:47:23+08:00"}
+{"error":"API error 401: {\"error\":{\"message\":\"You didn't provide an API key. You need to provide your API key in an Authorization header using Bearer auth (i.e. Authorization: Bearer YOUR_KEY). \",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null},\"request_id\":\"e22a7c48-ca14-97a9-918e-842fb1207e90\"}","level":"error","msg":"Failed to generate AI response","query":"Hello! This is a test message.","session_id":"b637ec43-a00f-44ae-9884-58a9f87798ec","time":"2025-08-27T16:47:23+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:49:10+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:49:10+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:49:10+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T16:49:10+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T16:49:10+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T16:49:10+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T16:49:10+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T16:49:10+08:00"}
+{"error":"listen tcp :8080: bind: address already in use","level":"error","msg":"Server startup failed","time":"2025-08-27T16:49:10+08:00"}
+{"level":"info","msg":"Created new chat session","session_id":"d79c119d-7485-4bbc-8fb8-3d3de99cb9c6","time":"2025-08-27T16:49:21+08:00","user_id":"final_working_test"}
+{"client_ip":"127.0.0.1","level":"info","msg":"Received chat request","time":"2025-08-27T16:49:39+08:00","user_agent":"curl/7.87.0"}
+{"error":"Error 3140 (22032): Invalid JSON text: \"The document is empty.\" at position 0 in value for column 'chat_messages.images'.","level":"error","message_type":"text","msg":"Failed to save chat message","role":"user","session_id":"d79c119d-7485-4bbc-8fb8-3d3de99cb9c6","time":"2025-08-27T16:49:39+08:00"}
+{"error":"failed to save message: Error 3140 (22032): Invalid JSON text: \"The document is empty.\" at position 0 in value for column 'chat_messages.images'.","level":"error","msg":"Failed to save user message","session_id":"d79c119d-7485-4bbc-8fb8-3d3de99cb9c6","time":"2025-08-27T16:49:39+08:00"}
+{"level":"info","msg":"Processing general chat request","query":"Hello! Final test.","session_id":"d79c119d-7485-4bbc-8fb8-3d3de99cb9c6","time":"2025-08-27T16:49:39+08:00"}
+{"error":"API error 401: {\"error\":{\"message\":\"You didn't provide an API key. You need to provide your API key in an Authorization header using Bearer auth (i.e. Authorization: Bearer YOUR_KEY). \",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null},\"request_id\":\"9be9d0ca-519a-90a2-95fa-12145f3734fe\"}","level":"error","msg":"Failed to generate AI response","query":"Hello! Final test.","session_id":"d79c119d-7485-4bbc-8fb8-3d3de99cb9c6","time":"2025-08-27T16:49:39+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:51:13+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:51:13+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:51:13+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T16:51:13+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T16:51:13+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T16:51:13+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T16:51:13+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T16:51:13+08:00"}
+{"client_ip":"127.0.0.1","level":"info","msg":"Received chat request","time":"2025-08-27T16:52:00+08:00","user_agent":"curl/7.87.0"}
+{"level":"info","msg":"Updated session title","session_id":"d79c119d-7485-4bbc-8fb8-3d3de99cb9c6","time":"2025-08-27T16:52:00+08:00","title":"Debug test with hardcoded nil"}
+{"level":"info","msg":"Processing general chat request","query":"Debug test with hardcoded nil","session_id":"d79c119d-7485-4bbc-8fb8-3d3de99cb9c6","time":"2025-08-27T16:52:00+08:00"}
+{"error":"API error 401: {\"error\":{\"message\":\"You didn't provide an API key. You need to provide your API key in an Authorization header using Bearer auth (i.e. Authorization: Bearer YOUR_KEY). \",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null},\"request_id\":\"eb193d17-b8cc-920f-a94b-11e8a1639d12\"}","level":"error","msg":"Failed to generate AI response","query":"Debug test with hardcoded nil","session_id":"d79c119d-7485-4bbc-8fb8-3d3de99cb9c6","time":"2025-08-27T16:52:00+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:54:50+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:54:50+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:54:50+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T16:54:50+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T16:54:50+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T16:54:50+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T16:54:50+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T16:54:50+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T16:59:16+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T16:59:16+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T16:59:16+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T16:59:16+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T16:59:16+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T16:59:16+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T16:59:16+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T16:59:16+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T17:00:12+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T17:00:12+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T17:00:12+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T17:00:12+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T17:00:12+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T17:00:12+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T17:00:12+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T17:00:12+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T17:01:33+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T17:01:33+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T17:01:33+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T17:01:33+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T17:01:33+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T17:01:34+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T17:01:34+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T17:01:34+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T17:28:31+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T17:28:31+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T17:28:31+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T17:28:31+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T17:28:31+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T17:28:31+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T17:28:31+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T17:28:31+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T17:37:30+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T17:37:30+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T17:37:30+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T17:37:30+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T17:37:30+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T17:37:30+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T17:37:30+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T17:37:30+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-27T19:25:43+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-27T19:25:43+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-27T19:25:43+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-27T19:25:44+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-27T19:25:44+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-27T19:25:44+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-27T19:25:44+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-27T19:25:44+08:00"}
+{"database":"pictures_rag","host":"127.0.0.1","level":"info","msg":"Connecting to MySQL database","port":"3306","time":"2025-08-29T16:17:21+08:00"}
+{"level":"info","msg":"Successfully connected to MySQL database","time":"2025-08-29T16:17:21+08:00"}
+{"level":"info","models_count":2,"msg":"Starting database migration","time":"2025-08-29T16:17:21+08:00"}
+{"level":"info","msg":"Database migration completed successfully","time":"2025-08-29T16:17:21+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server initialization","port":"8080","time":"2025-08-29T16:17:21+08:00"}
+{"level":"info","msg":"Successfully connected to vector database","time":"2025-08-29T16:17:22+08:00"}
+{"level":"info","msg":"Server initialization completed","time":"2025-08-29T16:17:22+08:00"}
+{"env":"development","level":"info","msg":"Starting Pictures RAG server","port":"8080","time":"2025-08-29T16:17:22+08:00"}
