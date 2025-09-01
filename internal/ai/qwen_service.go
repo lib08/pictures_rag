@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"path/filepath"
 	"pictures_rag/internal/config"
 	"strings"
 	"time"
@@ -234,32 +235,50 @@ func (s *QwenService) GetTextEmbedding(ctx context.Context, text string) ([]floa
 
 // GenerateImageDescription 生成图片描述
 func (s *QwenService) GenerateImageDescription(ctx context.Context, imagePath string) (string, error) {
+	// 检查图片文件是否存在
+	if _, err := os.Stat(imagePath); os.IsNotExist(err) {
+		return "", fmt.Errorf("image file does not exist: %s", imagePath)
+	}
+
 	imageData, err := s.imageToBase64(imagePath)
 	if err != nil {
 		return "", fmt.Errorf("failed to read image: %w", err)
 	}
 
-	// 构建多模态消息
+	// 检测图片文件类型
+	imageType := "image/jpeg" // 默认
+	if strings.HasSuffix(strings.ToLower(imagePath), ".png") {
+		imageType = "image/png"
+	} else if strings.HasSuffix(strings.ToLower(imagePath), ".gif") {
+		imageType = "image/gif"
+	} else if strings.HasSuffix(strings.ToLower(imagePath), ".webp") {
+		imageType = "image/webp"
+	}
+
+	// 使用视觉模型进行图片描述 - 修正的API调用
 	messages := []QwenMessage{
 		{
 			Role: "user",
 			Content: []interface{}{
 				QwenTextContent{
 					Type: "text",
-					Text: "请详细描述这张图片的内容，包括场景、人物、物体、色彩等重要特征。",
+					Text: "请详细描述这张图片的内容，包括场景、人物、物体、色彩等重要特征。请用中文回答。",
 				},
 				QwenImageContent{
 					Type: "image_url",
 					ImageURL: QwenImageURL{
-						URL: "data:image/jpeg;base64," + imageData,
+						URL: fmt.Sprintf("data:%s;base64,%s", imageType, imageData),
 					},
 				},
 			},
 		},
 	}
 
+	// 使用支持视觉的模型 - 改进的模型选择逻辑
+	visionModel := s.getVisionModel()
+
 	reqBody := QwenChatRequest{
-		Model:     s.config.AIModelName,
+		Model:     visionModel,
 		Messages:  messages,
 		Stream:    false,
 		MaxTokens: 1000,
@@ -269,6 +288,10 @@ func (s *QwenService) GenerateImageDescription(ctx context.Context, imagePath st
 	if err != nil {
 		return "", fmt.Errorf("failed to marshal request: %w", err)
 	}
+
+	// 打印请求信息用于调试
+	fmt.Printf("Vision API Request - Model: %s, ImageType: %s, ImageSize: %d bytes\n",
+		visionModel, imageType, len(imageData))
 
 	req, err := http.NewRequestWithContext(ctx, "POST", s.baseURL+"/chat/completions", bytes.NewBuffer(jsonData))
 	if err != nil {
@@ -286,6 +309,7 @@ func (s *QwenService) GenerateImageDescription(ctx context.Context, imagePath st
 
 	if resp.StatusCode != http.StatusOK {
 		body, _ := io.ReadAll(resp.Body)
+		fmt.Printf("Vision API Error Response: %s\n", string(body))
 		return "", fmt.Errorf("API error %d: %s", resp.StatusCode, string(body))
 	}
 
@@ -301,10 +325,26 @@ func (s *QwenService) GenerateImageDescription(ctx context.Context, imagePath st
 	// 提取文本内容
 	content := chatResp.Choices[0].Message.Content
 	if contentStr, ok := content.(string); ok {
+		fmt.Printf("Vision API Success - Generated description length: %d\n", len(contentStr))
 		return contentStr, nil
 	}
 
-	return "", fmt.Errorf("invalid response content format")
+	// 尝试从复杂内容结构中提取文本
+	if contentSlice, ok := content.([]interface{}); ok {
+		for _, item := range contentSlice {
+			if itemMap, ok := item.(map[string]interface{}); ok {
+				if itemType, exists := itemMap["type"]; exists && itemType == "text" {
+					if text, exists := itemMap["text"]; exists {
+						if textStr, ok := text.(string); ok {
+							return textStr, nil
+						}
+					}
+				}
+			}
+		}
+	}
+
+	return "", fmt.Errorf("invalid response content format: %T", content)
 }
 
 // Chat 聊天对话
@@ -512,14 +552,80 @@ func (s *QwenService) getMultimodalEmbedding(ctx context.Context, imageData stri
 	return result, nil
 }
 
+// getVisionModel 获取适合的视觉模型
+func (s *QwenService) getVisionModel() string {
+	// 检查配置的模型是否支持视觉
+	configuredModel := s.config.AIModelName
+
+	// 已知支持视觉的模型列表
+	visionModels := []string{
+		"qwen-vl-max",
+		"qwen-vl-plus",
+		"qwen-vl-chat",
+		"qwen-max",  // 新版本支持视觉
+		"qwen-plus", // 新版本支持视觉
+	}
+
+	// 检查配置的模型是否在支持列表中
+	for _, model := range visionModels {
+		if configuredModel == model {
+			return configuredModel
+		}
+	}
+
+	// 如果配置的模型不支持视觉，使用默认的视觉模型
+	return "qwen-vl-max"
+}
+
 // imageToBase64 将图片文件转换为base64编码
 func (s *QwenService) imageToBase64(imagePath string) (string, error) {
+	// 检查文件是否存在
+	fileInfo, err := os.Stat(imagePath)
+	if err != nil {
+		return "", fmt.Errorf("image file not found: %w", err)
+	}
+
+	// 检查文件大小(限制为10MB)
+	if fileInfo.Size() > 10*1024*1024 {
+		return "", fmt.Errorf("image file too large: %d bytes (max 10MB)", fileInfo.Size())
+	}
+
+	// 检查文件扩展名
+	validExtensions := []string{".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp"}
+	extension := strings.ToLower(filepath.Ext(imagePath))
+	isValidExt := false
+	for _, validExt := range validExtensions {
+		if extension == validExt {
+			isValidExt = true
+			break
+		}
+	}
+	if !isValidExt {
+		return "", fmt.Errorf("unsupported image format: %s (supported: %v)", extension, validExtensions)
+	}
+
 	imageBytes, err := os.ReadFile(imagePath)
 	if err != nil {
 		return "", fmt.Errorf("failed to read image file: %w", err)
 	}
 
+	// 检查文件的魔数字来验证格式
+	if len(imageBytes) < 8 {
+		return "", fmt.Errorf("image file too small or corrupted")
+	}
+
+	// 简单的格式验证
+	header := imageBytes[:8]
+	if !(bytes.HasPrefix(header, []byte{0xFF, 0xD8}) || // JPEG
+		bytes.HasPrefix(header, []byte{0x89, 0x50, 0x4E, 0x47}) || // PNG
+		bytes.HasPrefix(header, []byte{0x47, 0x49, 0x46}) || // GIF
+		bytes.HasPrefix(header, []byte{0x52, 0x49, 0x46, 0x46})) { // WebP (RIFF)
+		fmt.Printf("Warning: Image format validation failed for %s, but continuing...\n", imagePath)
+	}
+
 	encoded := base64.StdEncoding.EncodeToString(imageBytes)
+	fmt.Printf("Successfully encoded image: %s (size: %d bytes, base64 length: %d)\n",
+		imagePath, len(imageBytes), len(encoded))
 	return encoded, nil
 }
 

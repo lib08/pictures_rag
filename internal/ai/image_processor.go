@@ -25,7 +25,7 @@ func NewImageProcessor(aiService AIService) *ImageProcessor {
 // ProcessImageForMultimodalRAG 为多模态RAG系统处理图片 - 支持文本向量和图片向量
 func (p *ImageProcessor) ProcessImageForMultimodalRAG(imagePath string, imageRecord *models.ImageRecord) ([]float32, []float32, string, error) {
 	// 1. 生成图片描述(如果没有或需要更新)
-	description := imageRecord.Description
+	description := imageRecord.UserNotes
 	if description == "" {
 		desc, err := p.aiService.GenerateImageDescription(context.Background(), imagePath)
 		if err != nil {
